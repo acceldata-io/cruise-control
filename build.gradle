@@ -523,9 +523,9 @@ subprojects {
       eachDependency { details ->
         if (details.requested.group.startsWith('com.fasterxml.jackson')) {
           if (details.requested.name == 'jackson-annotations') {
-            details.useVersion '2.18.8'
+            details.useVersion '2.18.11'
           } else {
-            details.useVersion '2.18.8'
+            details.useVersion '2.18.11'
           }
         }
       }
