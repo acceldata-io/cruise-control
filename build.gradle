@@ -528,6 +528,9 @@ subprojects {
             details.useVersion '2.18.11'
           }
         }
+        if (details.requested.group == 'org.xerial.snappy' && details.requested.name == 'snappy-java') {
+          details.useVersion '1.1.10.9'
+        }
       }
     }
   }
