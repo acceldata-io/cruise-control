@@ -151,10 +151,12 @@ public class KafkaCruiseControlApp {
     // Placeholder for any static content
     String webuiDir = _config.getString(WebServerConfig.WEBSERVER_UI_DISKPATH_CONFIG);
     String webuiPathPrefix = _config.getString(WebServerConfig.WEBSERVER_UI_URLPREFIX_CONFIG);
+    // Jetty 9.4.45+ alias checks only serve files inside the context base resource.
+    // A resourceBase set only on DefaultServlet is rejected when the UI path is a symlink.
+    contextHandler.setResourceBase(webuiDir);
     DefaultServlet defaultServlet = new DefaultServlet();
     ServletHolder holderWebapp = new ServletHolder("default", defaultServlet);
     // holderWebapp.setInitParameter("org.eclipse.jetty.servlet.Default.dirAllowed", "false");
-    holderWebapp.setInitParameter("resourceBase", webuiDir);
     contextHandler.addServlet(holderWebapp, webuiPathPrefix);
   }
 
